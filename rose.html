@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Shivani 🌹</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: radial-gradient(circle at top, #ff5f8a, #8b0000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Georgia', serif;
+    }
+
+    .card {
+        position: relative;
+        z-index: 5;
+        background: rgba(255, 255, 255, 0.18);
+        padding: 40px 50px;
+        border-radius: 25px;
+        text-align: center;
+        color: #fff;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 50px rgba(255, 0, 80, 0.6);
+        animation: pop 1.5s ease;
+    }
+
+    h1 {
+        font-size: 3.2em;
+        margin-bottom: 10px;
+        text-shadow: 0 0 25px #ffb6c1;
+    }
+
+    h2 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+        color: #ffe6ee;
+    }
+
+    p {
+        font-size: 1.25em;
+        line-height: 1.6;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 14px 34px;
+        font-size: 1.1em;
+        border-radius: 40px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(45deg, #ff0033, #ff6a88);
+        color: white;
+        box-shadow: 0 0 25px rgba(255, 0, 60, 0.8);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 40px rgba(255, 0, 80, 1);
+    }
+
+    /* ROSES */
+    .rose {
+        position: absolute;
+        top: -120px;
+        width: 80px;
+        height: 80px;
+        background-image: url('https://i.imgur.com/7QZ6F3F.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        animation: fall linear infinite;
+        opacity: 0.95;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(120vh) rotate(360deg);
+        }
+    }
+
+    @keyframes pop {
+        from { transform: scale(0.7); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🌹 Happy Rose Day 🌹</h1>
+    <h2>My Dear Shivani</h2>
+    <p>
+        This rose is a promise…<br>
+        Of care, respect, and love 🌹<br><br>
+        You deserve a man who chooses you,<br>
+        every single day ❤️
+    </p>
+    <button onclick="playMusic()">Play Our Moment 🎶</button>
+</div>
+
+<audio id="music" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function playMusic() {
+        document.getElementById("music").play();
+    }
+
+    function createRose() {
+        const rose = document.createElement("div");
+        rose.className = "rose";
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.animationDuration = (6 + Math.random() * 6) + "s";
+        rose.style.width = (60 + Math.random() * 50) + "px";
+        rose.style.height = rose.style.width;
+        document.body.appendChild(rose);
+
+        setTimeout(() => {
+            rose.remove();
+        }, 15000);
+    }
+
+    // MORE ROSES = MORE IMPACT
+    setInterval(createRose, 250);
+</script>
+
+</body>
+</html>
